@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ profile.name }} — Resume</title>
+    <link rel="stylesheet" href="{{ url_for('custom_styles', filename='resume.css') }}">
+</head>
+
+<body>
+    <main class="sheet">
+        <header class="hero">
+            <div>
+                <h1>{{ profile.name }}</h1>
+                <p class="role">{{ profile.role }}</p>
+            </div>
+            <div class="meta">{{ profile.location }}</div>
+        </header>
+
+        <div class="grid">
+            <div class="main">
+                <section>
+                    <h2>Summary</h2>
+                    <p>{{ profile.summary }}</p>
+                </section>
+
+                <section>
+                    <h2>Experience &amp; Projects</h2>
+                    {% for job in profile.experience %}
+                    <article class="item">
+                        <div class="item-head">
+                            <span>{{ job.title }} · {{ job.org }}</span>
+                            <span class="period">{{ job.period }}</span>
+                        </div>
+                        <ul>
+                            {% for point in job.points %}
+                            <li>{{ point }}</li>
+                            {% endfor %}
+                        </ul>
+                    </article>
+                    {% endfor %}
+                </section>
+            </div>
+
+            <aside class="side">
+                <section>
+                    <h2>Skills</h2>
+                    <div class="tags">
+                        {% for skill in profile.skills %}
+                        <span class="tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Education</h2>
+                    {% for edu in profile.education %}
+                    <p>{{ edu }}</p>
+                    {% endfor %}
+                </section>
+            </aside>
+        </div>
+    </main>
+</body>
+
+</html>
